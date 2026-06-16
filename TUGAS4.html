@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulasi String JavaScript</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eceff1;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 650px;
+        }
+        h2 {
+            color: #37474f;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .btn-tampil {
+            background-color: #6200ea;
+        }
+        .btn-tampil:hover {
+            background-color: #4a00b0;
+        }
+        .btn-hitung {
+            background-color: #00bfa5;
+        }
+        .btn-hitung:hover {
+            background-color: #008e7b;
+        }
+        .output-box {
+            background-color: #f5f5f5;
+            border-left: 6px solid #6200ea;
+            padding: 20px;
+            border-radius: 4px;
+            min-height: 100px;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #263238;
+        }
+        .highlight {
+            color: #d50000;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Paragraf & Escape Character</h2>
+        
+        <div class="btn-group">
+            <button class="btn-tampil" onclick="tampilkanTeks()">Munculkan Paragraf</button>
+            <button class="btn-hitung" onclick="hitungPanjang()">Hitung Panjang Teks</button>
+        </div>
+
+        <div class="output-box" id="layar-output">Silakan klik salah satu tombol di atas...</div>
+    </div>
+
+    <script>
+        const paragrafTeks = "Dakwah digital di era modern ini sangatlah dinamis.\n\
+\tPlatform seperti \"TikTok\" memungkinkan pesan kebaikan menyebar dengan amat cepat. \n\
+Kita harus bijak menyaring informasi, sebab \'algoritma\' tidak selalu memihak pada kebenaran objektif. \n\
+Mari terus berinovasi dalam ranah komunikasi dan penyiaran \\ media sosial!";
+
+        const layar = document.getElementById("layar-output");
+
+        function tampilkanTeks() {
+            layar.innerText = paragrafTeks;
+        }
+
+        function hitungPanjang() {
+            const panjang = paragrafTeks.length;
+            layar.innerHTML = "Total panjang paragraf yang dibuat adalah: <span class='highlight'>" + panjang + " karakter</span>.";
+        }
+    </script>
+
+</body>
+</html>
